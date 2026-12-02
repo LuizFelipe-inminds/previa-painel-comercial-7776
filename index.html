@@ -246,6 +246,10 @@
   .ag .co { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ag .who { display:flex; align-items:center; gap:7px; color: var(--fg-muted); font-size: 12px; }
   .ag .who .av { width: 22px; height: 22px; border-radius: 50%; display:grid; place-items:center; font-size: 9px; font-weight:700; color:#fff; }
+  .ag .who .avstack { display: inline-flex; }
+  .ag .who .avstack .av { margin-left: -7px; box-shadow: 0 0 0 2px var(--surface); }
+  .ag .who .avstack .av:first-child { margin-left: 0; }
+  .ag .who .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fmt { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap; }
   .fmt.on { background: color-mix(in srgb, var(--azul) 16%, transparent); color: var(--azul); }
   .fmt.pr { background: color-mix(in srgb, var(--sem-verde) 15%, transparent); color: var(--sem-verde); }
@@ -813,7 +817,7 @@
     var hasAny=byDay.some(function(g){ return g.items.length; });
     document.getElementById('days').innerHTML = hasAny ? byDay.map(function(g){ if(!g.items.length) return '';
       return '<div class="day"><div class="d-h"><span class="dn">'+g.d[0]+'</span><span class="dd">'+g.d[1]+'</span><span class="dc">'+g.items.length+(g.items.length>1?' reuniões':' reunião')+'</span></div>'
-        + g.items.slice(0,4).map(function(a){ var fl=fmtLab[a.fmt]; var md=encodeURIComponent(JSON.stringify({empresa:a.co,quando:g.d[0]+', '+g.d[1],hora:a.time,people:a.people,formato:fl[0],status:['Agendada','st-ag']})); var avs='<span class="av" style="background:'+avc(CI[a.people[0]])+'">'+ini(a.people[0])+'</span>'; var who=a.people[0]+(a.people.length>1?' +'+(a.people.length-1):''); return '<div class="ag" data-m="'+md+'"><span class="time tnum">'+a.time+'</span><span class="co">'+a.co+'</span><span class="who">'+avs+who+'</span><span class="fmt '+fl[1]+'">'+fl[0]+'</span></div>'; }).join('')
+        + g.items.slice(0,4).map(function(a){ var fl=fmtLab[a.fmt]; var md=encodeURIComponent(JSON.stringify({empresa:a.co,quando:g.d[0]+', '+g.d[1],hora:a.time,people:a.people,formato:fl[0],status:['Agendada','st-ag']})); var avs='<span class="avstack">'+a.people.map(function(p){ return '<span class="av" style="background:'+avc(CI[p])+'">'+ini(p)+'</span>'; }).join('')+'</span>'; var who=a.people.length===1?('<span class="nm">'+a.people[0]+'</span>'):''; return '<div class="ag" data-m="'+md+'"><span class="time tnum">'+a.time+'</span><span class="co">'+a.co+'</span><span class="who">'+avs+who+'</span><span class="fmt '+fl[1]+'">'+fl[0]+'</span></div>'; }).join('')
         + (g.items.length>4?'<div class="empty" style="padding:6px">+ '+(g.items.length-4)+' agendas</div>':'') + '</div>'; }).join('') : '<div class="empty">Sem agendas futuras para este filtro.</div>';
 
     var mw=Math.max(1,Math.max.apply(null,wkC));
