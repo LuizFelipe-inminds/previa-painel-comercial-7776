@@ -165,7 +165,16 @@
   .chip { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
   .chip.up { background: color-mix(in srgb, var(--sem-verde) 15%, transparent); color: var(--sem-verde); }
 
-  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: stretch; }
+  .grid-2 { display: grid; grid-template-columns: 1.35fr 0.85fr 0.9fr; gap: 16px; align-items: stretch; }
+  .donut-wrap { position: relative; width: 150px; height: 150px; margin: 6px auto 16px; }
+  .donut { width: 150px; height: 150px; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%); mask: radial-gradient(circle, transparent 56%, #000 57%); background: var(--surface-2); transition: background .5s ease; }
+  .donut-ctr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-ctr b { font-family: var(--font-display); font-size: 29px; font-weight: 700; line-height: 1; }
+  .donut-ctr span { font-size: 10px; color: var(--fg-muted); margin-top: 3px; letter-spacing: .03em; }
+  .donut-leg { display: flex; flex-direction: column; gap: 8px; }
+  .donut-leg .l { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg-muted); }
+  .donut-leg .l i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+  .donut-leg .l b { margin-left: auto; color: var(--fg); font-variant-numeric: tabular-nums; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
   .card > .c-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .card > .c-h h3 { font-size: 14px; font-weight: 700; }
@@ -372,7 +381,7 @@
     <header class="head">
       <div class="head-row">
         <div class="anim d1">
-          <div class="crumb">Gestão · Comercial</div>
+          <div class="crumb" id="greet">Gestão · Comercial</div>
           <h1>Painel Comercial</h1>
           <div class="sub">Atividade, ranking e próximas agendas da equipe comercial</div>
         </div>
@@ -451,6 +460,11 @@
             <span><i style="background:var(--sem-vermelho)"></i>Não compareceu</span>
           </div>
           <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <div class="c-h"><h3>Composição</h3><span class="c-sub" id="donut-sub">no período</span></div>
+          <div class="donut-wrap"><div class="donut" id="donut"></div><div class="donut-ctr"><b id="donut-ctr-n">0%</b><span>comparec.</span></div></div>
+          <div class="donut-leg" id="donut-leg"></div>
         </div>
         <div class="card">
           <div class="c-h"><h3>Qualidade dos dados</h3><span class="c-sub">base inteira</span></div>
@@ -762,6 +776,14 @@
     document.getElementById('sub-pres').textContent = presReal+' das realizadas';
     document.getElementById('sub-media').textContent = nCons+(nCons===1?' consultor ativo':' consultores ativos');
 
+    var dtot=nReal+rem+fal, dEl=document.getElementById('donut');
+    if(dEl){
+      if(dtot){ var da=nReal/dtot*360, db=da+rem/dtot*360; dEl.style.background='conic-gradient(var(--sem-verde) 0 '+da+'deg, var(--sem-amarelo) '+da+'deg '+db+'deg, var(--sem-vermelho) '+db+'deg 360deg)'; }
+      else { dEl.style.background='var(--surface-2)'; }
+      document.getElementById('donut-ctr-n').textContent = comp+'%';
+      document.getElementById('donut-leg').innerHTML = [['Realizadas',nReal,'var(--sem-verde)'],['Remarcadas',rem,'var(--sem-amarelo)'],['Não compareceu',fal,'var(--sem-vermelho)']].map(function(r){ return '<div class="l"><i style="background:'+r[2]+'"></i>'+r[0]+'<b>'+r[1]+'</b></div>'; }).join('');
+    }
+
     var bk = makeBuckets(F.s,F.e);
     var data = bk.map(function(b){ var rs=base.filter(function(r){ return inR(r.date,b.s,b.e); }); return { lab:b.label, sub:b.sub, real:rs.filter(function(r){return r.st==='REAL';}).length, rem:rs.filter(function(r){return r.st==='REM';}).length, fal:rs.filter(function(r){return r.st==='FAL';}).length, pres:rs.filter(function(r){return r.st==='REAL'&&r.fmt==='PRES';}).length }; });
     var maxTot=Math.max(1,Math.max.apply(null,data.map(function(d){return d.real+d.rem+d.fal;}))), MAXPX=150;
@@ -930,6 +952,8 @@
   document.getElementById('shBody').addEventListener('click', function(e){ var el=e.target.closest('tr'); if(el && el.dataset.m) openMeeting(JSON.parse(decodeURIComponent(el.dataset.m))); });
   document.getElementById('mClose').addEventListener('click', closeMeeting);
   document.getElementById('mDlg').addEventListener('click', function(e){ if(e.target===document.getElementById('mDlg')) closeMeeting(); });
+
+  (function(){ var h=new Date().getHours(), g=document.getElementById('greet'); if(g) g.textContent = h<12?'Bom dia':(h<18?'Boa tarde':'Boa noite'); })();
 
   buildSheet();
   syncPickUI();
