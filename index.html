@@ -12,7 +12,7 @@
   /* Layout: shell lateral SIGMAS + conteúdo; filtros (calendário range) ; KPIs c/ sparkline; gráfico+qualidade; pódio+ranking ordenável; agenda */
   :root {
     --ms-green: #00513B; --ms-green-dark: #003D2C; --ms-green-deeper: #002820; --ms-green-light: #006B4F;
-    --ms-bege: #D7AE81; --ms-bege-dark: #C49A68; --ms-cream: #F2E6D4;
+    --ms-bege: #CDA177; --ms-bege-dark: #B98C5E; --ms-cream: #F2E6D4; --mint: #D0E7E0; --mint-ic: #00513B;
     --sem-verde: #1F8A4C; --sem-amarelo: #E5B23A; --sem-vermelho: #C33C3C; --azul: #2A5F6E;
     --gold: #C9A227; --silver: #9AA3AB; --bronze: #B3773F;
 
@@ -32,7 +32,7 @@
     :root:not([data-theme="light"]) {
       --bg: #141716; --surface: #1C201E; --surface-2: #20251F; --surface-head: #1A1E1C;
       --fg: #ECEAE4; --fg-muted: #9BA29B; --fg-subtle: #6B726B;
-      --border: #2C322E; --border-soft: #262B27; --spark: #4FB488;
+      --border: #2C322E; --border-soft: #262B27; --spark: #4FB488; --mint: #1E2E29; --mint-ic: #7FC9AD;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
       --shadow-lift: 0 2px 8px rgba(0,0,0,.34), 0 18px 40px rgba(0,0,0,.34);
       color-scheme: dark;
@@ -41,7 +41,7 @@
   :root[data-theme="dark"] {
     --bg: #141716; --surface: #1C201E; --surface-2: #20251F; --surface-head: #1A1E1C;
     --fg: #ECEAE4; --fg-muted: #9BA29B; --fg-subtle: #6B726B;
-    --border: #2C322E; --border-soft: #262B27; --spark: #4FB488;
+    --border: #2C322E; --border-soft: #262B27; --spark: #4FB488; --mint: #1E2E29; --mint-ic: #7FC9AD;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
     --shadow-lift: 0 2px 8px rgba(0,0,0,.34), 0 18px 40px rgba(0,0,0,.34);
     color-scheme: dark;
@@ -134,7 +134,7 @@
   .cal-grid button.day { border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--fg); height: 30px; cursor: pointer; border-radius: 7px; font-variant-numeric: tabular-nums; }
   .cal-grid button.day:hover:not(.disabled) { background: var(--surface-2); }
   .cal-grid button.day.disabled { opacity: .25; cursor: default; }
-  .cal-grid button.day.in { background: color-mix(in srgb, var(--primary) 14%, transparent); border-radius: 0; }
+  .cal-grid button.day.in { background: var(--mint); border-radius: 0; }
   .cal-grid button.day.edge { background: var(--primary); color: var(--ms-cream); }
   .cal-grid button.day.s0 { border-radius: 7px 0 0 7px; }
   .cal-grid button.day.e0 { border-radius: 0 7px 7px 0; }
@@ -152,7 +152,7 @@
   .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: transform .2s cubic-bezier(.22,.8,.26,1), box-shadow .2s; }
   .kpi:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
   .kpi .k-top { display: flex; align-items: center; justify-content: space-between; }
-  .kpi .k-ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+  .kpi .k-ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--mint); color: var(--mint-ic); }
   .kpi .k-ico svg { width: 16px; height: 16px; }
   .kpi .k-lab { font-size: 11px; color: var(--fg-muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
   .kpi .k-val { font-family: var(--font-display); font-size: 29px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
@@ -302,12 +302,32 @@
   /* espaçamento entre seções — o wrapper de view tinha zerado o gap do .body */
   #viewPainel:not([hidden]), #viewPlanilha:not([hidden]), #viewInfo:not([hidden]) { display: flex; flex-direction: column; gap: 22px; }
   .info-card { max-width: 460px; margin: 44px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); padding: 42px 34px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .info-ico { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--ms-green-light); }
+  .info-ico { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: var(--mint); color: var(--mint-ic); }
   .info-ico svg { width: 26px; height: 26px; }
   .info-card h2 { font-size: 20px; font-weight: 700; }
   .info-card p { color: var(--fg-muted); font-size: 13.5px; line-height: 1.6; margin: 0; max-width: 350px; }
   .info-back { margin-top: 6px; border: 0; background: var(--primary); color: var(--ms-cream); font: inherit; font-weight: 600; font-size: 13px; padding: 9px 18px; border-radius: 9px; cursor: pointer; }
   .info-back:hover { background: var(--ms-green-dark); }
+  /* multi-select consultor */
+  .ms { position: relative; }
+  .ms-btn { display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font: inherit; font-size: 12.5px; color: var(--fg); box-shadow: var(--shadow); cursor: pointer; transition: border-color .18s, box-shadow .18s; }
+  .ms-btn:hover { border-color: var(--ms-bege); }
+  .ms-btn.open { border-color: var(--ms-bege); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ms-bege) 30%, transparent); }
+  .ms-btn > svg:first-of-type { width: 15px; height: 15px; color: var(--fg-muted); }
+  .ms-btn .ms-lab { color: var(--fg-muted); font-size: 11px; }
+  .ms-btn b { font-weight: 600; }
+  .ms-btn svg.chev { width: 14px; height: 14px; color: var(--fg-subtle); transition: transform .2s; }
+  .ms-btn.open svg.chev { transform: rotate(180deg); }
+  .ms-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 248px; max-height: 340px; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lift); padding: 8px; animation: pop-in .18s cubic-bezier(.22,.8,.26,1); }
+  .ms-pop[hidden] { display: none; }
+  .ms-tools { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 7px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; }
+  .ms-tools span { font-size: 11px; color: var(--fg-subtle); }
+  .ms-tools button { border: 0; background: transparent; color: var(--primary); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  :root[data-theme="dark"] .ms-tools button, :root:not([data-theme="light"]) .ms-tools button { color: var(--ms-bege); }
+  .ms-opt { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 7px; cursor: pointer; font-size: 12.5px; }
+  .ms-opt:hover { background: var(--surface-2); }
+  .ms-opt input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; flex: none; }
+  .ms-opt .av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; flex: none; }
 </style>
 
 <div class="app">
@@ -365,10 +385,16 @@
             </div>
           </div>
         </div>
-        <div class="fl">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <label for="consultor">Consultor</label>
-          <select id="consultor"><option value="">Todos</option></select>
+        <div class="ms" id="consMs">
+          <button class="ms-btn" id="consBtn" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="ms-lab">Consultor</span><b id="consSel">Todos</b>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="ms-pop" id="consPop" hidden>
+            <div class="ms-tools"><span id="consCount">Todos os consultores</span><button type="button" id="consClear">Limpar</button></div>
+            <div class="ms-list" id="consList"></div>
+          </div>
         </div>
         <div class="seg" id="formato">
           <button class="on" data-f="todos">Todos</button>
@@ -546,7 +572,7 @@
   var rows = [];
   MONTHS.forEach(function(m){ C.forEach(function(c){
     var real=Math.round(c.r*m.scale), rem=Math.round(real*.085), fal=Math.round(real*.05);
-    function spread(n,st){ for(var k=0;k<n;k++){ var pick=rng()*WSUM, acc=0, wi=0; for(var j=0;j<4;j++){ acc+=WW[j]; if(pick<=acc){ wi=j; break; } } var wk=m.weeks[wi], day=wk[0]+Math.floor(rng()*(wk[1]-wk[0]+1)); rows.push({ c:c.n, date:new Date(2026,m.mo,day), st:st, fmt: rng()<c.pres?'PRES':'ONL' }); } }
+    function spread(n,st){ for(var k=0;k<n;k++){ var pick=rng()*WSUM, acc=0, wi=0; for(var j=0;j<4;j++){ acc+=WW[j]; if(pick<=acc){ wi=j; break; } } var wk=m.weeks[wi], day=wk[0]+Math.floor(rng()*(wk[1]-wk[0]+1)); var pp=[c.n]; if(rng()<0.15){ var o2=C[Math.floor(rng()*C.length)].n; if(o2!==c.n) pp.push(o2); } rows.push({ c:c.n, people:pp, date:new Date(2026,m.mo,day), st:st, fmt: rng()<c.pres?'PRES':'ONL' }); } }
     spread(real,'REAL'); spread(rem,'REM'); spread(fal,'FAL');
   }); });
 
@@ -554,14 +580,24 @@
   var TIMES = ['09:00','09:30','10:00','10:30','11:00','13:30','14:00','14:30','15:00','16:00','16:30'];
   var DAYS = [['Segunda','01 dez'],['Terça','02 dez'],['Quarta','03 dez'],['Quinta','04 dez'],['Sexta','05 dez']];
   var FUT = []; var ci2 = 0;
-  C.forEach(function(c){ for(var k=0;k<c.ag;k++){ var day=Math.floor(rng()*5), x=rng(); FUT.push({ c:c.n, day:day, time:TIMES[Math.floor(rng()*TIMES.length)], co:COS[ci2++%COS.length], fmt:x<.55?'on':(x<.82?'pr':'fu') }); } });
+  C.forEach(function(c){ for(var k=0;k<c.ag;k++){ var day=Math.floor(rng()*5), x=rng(); var fp=[c.n]; if(rng()<0.2){ var o3=C[Math.floor(rng()*C.length)].n; if(o3!==c.n) fp.push(o3); } FUT.push({ c:c.n, people:fp, day:day, time:TIMES[Math.floor(rng()*TIMES.length)], co:COS[ci2++%COS.length], fmt:x<.55?'on':(x<.82?'pr':'fu') }); } });
   FUT.sort(function(a,b){ return a.day-b.day || a.time.localeCompare(b.time); });
 
   var QL = [ {n:152,t:'agendas vencidas sem desfecho',c:'var(--sem-vermelho)'},{n:123,t:'reuniões sem status',c:'var(--sem-amarelo)'},{n:626,t:'sem CNPJ',c:'var(--azul)'},{n:111,t:'sem UF',c:'var(--azul)'},{n:56,t:'sem grau do cliente',c:'var(--fg-subtle)'},{n:51,t:'sem frente',c:'var(--fg-subtle)'} ];
   document.getElementById('ql').innerHTML = QL.map(function(q){ return '<div class="q"><span class="qd" style="background:'+q.c+'"></span><span class="qn tnum">'+q.n+'</span><span class="qt">'+q.t+'</span></div>'; }).join('');
 
-  var selC = document.getElementById('consultor');
-  C.forEach(function(c){ var o=document.createElement('option'); o.value=c.n; o.textContent=c.n; selC.appendChild(o); });
+  var consSelSet = new Set();
+  var consPop = document.getElementById('consPop'), consBtn = document.getElementById('consBtn');
+  document.getElementById('consList').innerHTML = C.map(function(c,i){ return '<label class="ms-opt"><input type="checkbox" value="'+c.n+'"><span class="av" style="background:'+avc(i)+'">'+ini(c.n)+'</span>'+c.n+'</label>'; }).join('');
+  function consLabel(){ var n=consSelSet.size; document.getElementById('consSel').textContent = n===0?'Todos':(n===1?Array.from(consSelSet)[0]:n+' selecionados'); document.getElementById('consCount').textContent = n===0?'Todos os consultores':(n+' de '+C.length+' selecionados'); }
+  function setConsFromSet(){ document.querySelectorAll('#consList input').forEach(function(x){ x.checked=consSelSet.has(x.value); }); consLabel(); }
+  function openConsPop(o){ consPop.hidden=!o; consBtn.classList.toggle('open',o); consBtn.setAttribute('aria-expanded',o?'true':'false'); }
+  consBtn.addEventListener('click', function(e){ e.stopPropagation(); openConsPop(consPop.hidden); });
+  consPop.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(e){ if(!consPop.hidden && !consPop.contains(e.target) && !consBtn.contains(e.target)) openConsPop(false); });
+  document.querySelectorAll('#consList input').forEach(function(cb){ cb.addEventListener('change', function(){ if(cb.checked) consSelSet.add(cb.value); else consSelSet.delete(cb.value); consLabel(); render(); }); });
+  document.getElementById('consClear').addEventListener('click', function(){ consSelSet.clear(); setConsFromSet(); render(); });
+  consLabel();
 
   var state = { start: som(HOJE), end: eom(HOJE), key: 'mes' };
   var sort = { col: 'real', dir: -1 };
@@ -635,7 +671,7 @@
   // cliques dentro do popover não disparam o "clique fora" (os botões do calendário são recriados no render e perderiam o containment)
   pop.addEventListener('click', function(e){ e.stopPropagation(); });
   document.addEventListener('click', function(e){ if(!pop.hidden && !pop.contains(e.target) && !pickBtn.contains(e.target)) openPop(false); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') openPop(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ openPop(false); openConsPop(false); } });
   document.querySelectorAll('#presets button').forEach(function(b){ b.addEventListener('click', function(){ var p=PRESETS.find(function(x){return x.k===b.getAttribute('data-k');}); var r=p.fn(); setPeriod(r[0],r[1],p.k); openPop(false); }); });
   document.querySelectorAll('#months button').forEach(function(b){ b.addEventListener('click', function(){ var mk=b.getAttribute('data-k'); var m=MONTH_OPTS.find(function(x){return 'm_'+x.k===mk;}); var dd=new Date(2026,m.mo,1); setPeriod(som(dd),eom(dd),mk); openPop(false); }); });
 
@@ -666,7 +702,7 @@
       while(ws<=e && g++<14){ var we=new Date(ws); we.setDate(we.getDate()+6); out.push({ label:pad(ws.getDate())+'–'+pad(we.getDate()), sub:MN[ws.getMonth()], s:new Date(ws), e:new Date(we) }); ws=new Date(ws); ws.setDate(ws.getDate()+7); } }
     return out;
   }
-  function getFilter(){ return { s:state.start, e:state.end, consultor:selC.value, formato:document.querySelector('#formato button.on').getAttribute('data-f') }; }
+  function getFilter(){ return { s:state.start, e:state.end, cons:Array.from(consSelSet), formato:document.querySelector('#formato button.on').getAttribute('data-f') }; }
 
   var tip = document.getElementById('tip');
   function showTip(e,html){ tip.innerHTML=html; tip.classList.add('show'); var r=tip.getBoundingClientRect(); var x=e.clientX-r.width/2; x=Math.max(8,Math.min(x,innerWidth-r.width-8)); tip.style.left=x+'px'; tip.style.top=(e.clientY-r.height-14)+'px'; }
@@ -677,21 +713,21 @@
     document.getElementById('p1-hint').textContent = rangeLabel(F.s,F.e) + ' · ' + (F.formato==='todos'?'todos os formatos':(F.formato==='online'?'online':'presencial'));
     document.getElementById('bars-sub').textContent = 'status · ' + rangeLabel(F.s,F.e);
 
-    var base = rows.filter(function(r){ return inR(r.date,F.s,F.e) && matchFmt(r.fmt,F.formato) && (!F.consultor||r.c===F.consultor); });
+    var base = rows.filter(function(r){ return inR(r.date,F.s,F.e) && matchFmt(r.fmt,F.formato) && (!F.cons.length || r.people.some(function(p){ return F.cons.indexOf(p)>=0; })); });
     var real = base.filter(function(r){ return r.st==='REAL'; });
     var rem = base.filter(function(r){ return r.st==='REM'; }).length;
     var fal = base.filter(function(r){ return r.st==='FAL'; }).length;
     var nReal=real.length, presReal=real.filter(function(r){ return r.fmt==='PRES'; }).length, denom=nReal+rem+fal;
     var comp=denom?Math.round(nReal/denom*100):0, presPct=nReal?Math.round(presReal/nReal*100):0, emp=Math.round(nReal*0.896);
-    var consSet={}; real.forEach(function(r){ consSet[r.c]=1; }); var nCons=F.consultor?(nReal>0?1:0):Object.keys(consSet).length; var media=nCons?nReal/nCons:0;
-    var fut=FUT.filter(function(a){ return (!F.consultor||a.c===F.consultor) && matchFutFmt(a.fmt,F.formato); });
-    var venc=C.filter(function(c){ return !F.consultor||c.n===F.consultor; }).reduce(function(s,c){ return s+c.venc; },0);
+    var consSet={}; real.forEach(function(r){ r.people.forEach(function(p){ consSet[p]=1; }); }); var nCons=Object.keys(consSet).length; var media=nCons?nReal/nCons:0;
+    var fut=FUT.filter(function(a){ return (!F.cons.length || a.people.some(function(p){ return F.cons.indexOf(p)>=0; })) && matchFutFmt(a.fmt,F.formato); });
+    var venc=C.filter(function(c){ return !F.cons.length || F.cons.indexOf(c.n)>=0; }).reduce(function(s,c){ return s+c.venc; },0);
 
     setK('real',nReal); setK('ag',fut.length); setK('comp',comp); setK('pres',presPct); setK('emp',emp); setK('media',media,1); setK('venc',venc);
-    document.getElementById('sub-real').innerHTML = (state.key==='mes' && !F.consultor) ? '<span class="chip up">▲ 8%</span> vs. mês anterior' : 'realizadas no período';
+    document.getElementById('sub-real').innerHTML = (state.key==='mes' && !F.cons.length) ? '<span class="chip up">▲ 8%</span> vs. mês anterior' : 'realizadas no período';
     document.getElementById('sub-comp').textContent = nReal+' de '+denom+' (data < hoje)';
     document.getElementById('sub-pres').textContent = presReal+' das realizadas';
-    document.getElementById('sub-media').textContent = F.consultor ? '1 consultor' : (nCons+' consultores ativos');
+    document.getElementById('sub-media').textContent = nCons+(nCons===1?' consultor ativo':' consultores ativos');
 
     var bk = makeBuckets(F.s,F.e);
     var data = bk.map(function(b){ var rs=base.filter(function(r){ return inR(r.date,b.s,b.e); }); return { lab:b.label, sub:b.sub, real:rs.filter(function(r){return r.st==='REAL';}).length, rem:rs.filter(function(r){return r.st==='REM';}).length, fal:rs.filter(function(r){return r.st==='FAL';}).length, pres:rs.filter(function(r){return r.st==='REAL'&&r.fmt==='PRES';}).length }; });
@@ -719,7 +755,7 @@
     var rankBase = rows.filter(function(r){ return inR(r.date,F.s,F.e) && matchFmt(r.fmt,F.formato); });
     var teamReal = rankBase.filter(function(r){ return r.st==='REAL'; }).length || 1;
     var scale = teamReal/NOV_REAL_TOTAL;
-    var rank = C.map(function(c){ var rr=rankBase.filter(function(r){ return r.c===c.n && r.st==='REAL'; }); var pr=rr.filter(function(r){ return r.fmt==='PRES'; }).length; var agc=FUT.filter(function(a){ return a.c===c.n && matchFutFmt(a.fmt,F.formato); }).length; var ctr=Math.round(c.ctr*scale), rl=rr.length;
+    var rank = C.map(function(c){ var rr=rankBase.filter(function(r){ return r.st==='REAL' && r.people.indexOf(c.n)>=0; }); var pr=rr.filter(function(r){ return r.fmt==='PRES'; }).length; var agc=FUT.filter(function(a){ return a.people.indexOf(c.n)>=0 && matchFutFmt(a.fmt,F.formato); }).length; var ctr=Math.round(c.ctr*scale), rl=rr.length;
       return { n:c.n, real:rl, ag:agc, part:Math.round(rl/teamReal*100), pres: rl?Math.round(pr/rl*100):0, prop:Math.round(c.prop*scale), rf:Math.round(rl*0.13), ctr:ctr, conv: rl?Math.round(ctr/rl*100):0 }; });
 
     // pódio (top 3 por realizadas)
@@ -735,12 +771,12 @@
     // ordenação
     var sorted = rank.slice().sort(function(a,b){ return (a[sort.col]-b[sort.col])*sort.dir; });
     var maxRA = Math.max(1, Math.max.apply(null, rank.map(function(r){ return r.real+r.ag; })));
-    document.getElementById('rank').innerHTML = sorted.map(function(c,i){ var dim=F.consultor&&c.n!==F.consultor?' class="dim"':''; var wr=c.real/maxRA*100, wa=c.ag/maxRA*100;
+    document.getElementById('rank').innerHTML = sorted.map(function(c,i){ var dim=(F.cons.length && F.cons.indexOf(c.n)<0)?' class="dim"':''; var wr=c.real/maxRA*100, wa=c.ag/maxRA*100;
       return '<tr data-c="'+c.n+'"'+dim+'><td><div class="cons"><span class="rk">'+(i+1)+'</span><span class="av" style="background:'+avc(CI[c.n])+'">'+ini(c.n)+'</span><span class="nm">'+c.n+'</span></div></td>'
         + '<td><b>'+c.real+'</b><span class="minibar"><i data-w="'+wr+'" style="background:var(--sem-verde)"></i><i data-w="'+wa+'" style="background:var(--azul)"></i></span></td>'
         + '<td class="muted">'+c.ag+'</td><td>'+c.part+'%</td><td class="muted">'+c.pres+'%</td><td>'+c.prop+'</td><td class="muted">'+c.rf+'</td><td><b>'+c.ctr+'</b></td><td>'+c.conv+'%</td></tr>'; }).join('');
     growW('#rank .minibar i');
-    document.querySelectorAll('#rank tr').forEach(function(tr){ tr.addEventListener('click', function(){ var v=tr.getAttribute('data-c'); selC.value=(selC.value===v)?'':v; render(); }); });
+    document.querySelectorAll('#rank tr').forEach(function(tr){ tr.addEventListener('click', function(){ var v=tr.getAttribute('data-c'); if(consSelSet.has(v)) consSelSet.delete(v); else consSelSet.add(v); setConsFromSet(); render(); }); });
     document.querySelectorAll('#rankHead th.sortable').forEach(function(th){ var col=th.getAttribute('data-sort'); th.classList.toggle('act', col===sort.col); var ar=th.querySelector('.ar'); if(ar) ar.textContent = col===sort.col ? (sort.dir<0?'▾':'▴') : ''; });
 
     var fmtLab={ on:['Online','on'], pr:['Presencial','pr'], fu:['Follow-up','fu'] };
@@ -748,7 +784,7 @@
     var hasAny=byDay.some(function(g){ return g.items.length; });
     document.getElementById('days').innerHTML = hasAny ? byDay.map(function(g){ if(!g.items.length) return '';
       return '<div class="day"><div class="d-h"><span class="dn">'+g.d[0]+'</span><span class="dd">'+g.d[1]+'</span><span class="dc">'+g.items.length+(g.items.length>1?' reuniões':' reunião')+'</span></div>'
-        + g.items.slice(0,4).map(function(a){ var fl=fmtLab[a.fmt]; return '<div class="ag"><span class="time tnum">'+a.time+'</span><span class="co">'+a.co+'</span><span class="who"><span class="av" style="background:'+avc(CI[a.c])+'">'+ini(a.c)+'</span>'+a.c+'</span><span class="fmt '+fl[1]+'">'+fl[0]+'</span></div>'; }).join('')
+        + g.items.slice(0,4).map(function(a){ var fl=fmtLab[a.fmt]; return '<div class="ag"><span class="time tnum">'+a.time+'</span><span class="co">'+a.co+'</span><span class="who">'+a.people.map(function(p){ return '<span class="av" style="background:'+avc(CI[p])+'">'+ini(p)+'</span>'; }).join('')+a.people.join(' / ')+'</span><span class="fmt '+fl[1]+'">'+fl[0]+'</span></div>'; }).join('')
         + (g.items.length>4?'<div class="empty" style="padding:6px">+ '+(g.items.length-4)+' agendas</div>':'') + '</div>'; }).join('') : '<div class="empty">Sem agendas futuras para este filtro.</div>';
 
     var mw=Math.max(1,Math.max.apply(null,wkC));
@@ -775,10 +811,10 @@
     function cnpj(){ var s=''; for(var i=0;i<8;i++) s+=Math.floor(sr()*10); var d2=''; for(var j=0;j<2;j++) d2+=Math.floor(sr()*10); return s.slice(0,2)+'.'+s.slice(2,5)+'.'+s.slice(5,8)+'/0001-'+d2; }
     SHEET = [];
     rows.forEach(function(r){
-      SHEET.push({ linha:++li, consultor:r.c, date:r.date, hora:TIMES[Math.floor(sr()*TIMES.length)], empresa:COS[Math.floor(sr()*COS.length)], cnpj: sr()<0.32?null:cnpj(), cid: sr()<0.14?null:CID[Math.floor(sr()*CID.length)], obj:OBJ[Math.floor(sr()*OBJ.length)], fr: sr()<0.08?null:FR[Math.floor(sr()*FR.length)], fmt: r.fmt==='PRES'?'Presencial':'Online', stk:r.st, stl:STL[r.st][0], stc:STL[r.st][1] });
+      SHEET.push({ linha:++li, consultor:r.people.join(' / '), people:r.people, date:r.date, hora:TIMES[Math.floor(sr()*TIMES.length)], empresa:COS[Math.floor(sr()*COS.length)], cnpj: sr()<0.32?null:cnpj(), cid: sr()<0.14?null:CID[Math.floor(sr()*CID.length)], obj:OBJ[Math.floor(sr()*OBJ.length)], fr: sr()<0.08?null:FR[Math.floor(sr()*FR.length)], fmt: r.fmt==='PRES'?'Presencial':'Online', stk:r.st, stl:STL[r.st][0], stc:STL[r.st][1] });
     });
     FUT.forEach(function(a){
-      SHEET.push({ linha:++li, consultor:a.c, date:new Date(2026,11,1+a.day), hora:a.time, empresa:a.co, cnpj: sr()<0.3?null:cnpj(), cid:CID[Math.floor(sr()*CID.length)], obj:'Agendamento', fr:FR[Math.floor(sr()*FR.length)], fmt: a.fmt==='on'?'Online':(a.fmt==='pr'?'Presencial':'Follow-up'), stk:'AG', stl:'Agendada', stc:'st-ag' });
+      SHEET.push({ linha:++li, consultor:a.people.join(' / '), people:a.people, date:new Date(2026,11,1+a.day), hora:a.time, empresa:a.co, cnpj: sr()<0.3?null:cnpj(), cid:CID[Math.floor(sr()*CID.length)], obj:'Agendamento', fr:FR[Math.floor(sr()*FR.length)], fmt: a.fmt==='on'?'Online':(a.fmt==='pr'?'Presencial':'Follow-up'), stk:'AG', stl:'Agendada', stc:'st-ag' });
     });
     var sel = document.getElementById('shCons'); C.forEach(function(c){ var o=document.createElement('option'); o.value=c.n; o.textContent=c.n; sel.appendChild(o); });
   }
@@ -787,7 +823,7 @@
     var q = shState.q.trim().toLowerCase();
     var f = SHEET.filter(function(x){
       if (shState.status && x.stk!==shState.status) return false;
-      if (shState.cons && x.consultor!==shState.cons) return false;
+      if (shState.cons && (!x.people || x.people.indexOf(shState.cons)<0)) return false;
       if (q && x.empresa.toLowerCase().indexOf(q)<0 && x.consultor.toLowerCase().indexOf(q)<0) return false;
       return true;
     });
