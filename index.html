@@ -242,6 +242,21 @@
   .minibar i { height: 100%; display: block; width: 0; transition: width .6s cubic-bezier(.2,.85,.25,1); }
   .muted { color: var(--fg-subtle); }
 
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fn-row { margin-bottom: 14px; }
+  .fn-row:last-child { margin-bottom: 0; }
+  .fn-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+  .fn-top b { font-variant-numeric: tabular-nums; }
+  .fn-bar { height: 22px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+  .fn-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ms-green-light), var(--primary)); border-radius: 6px; transition: width .6s cubic-bezier(.2,.85,.25,1); }
+  .fn-conv { font-size: 10.5px; color: var(--fg-subtle); margin-top: 4px; }
+  .hb { margin-bottom: 11px; }
+  .hb:last-child { margin-bottom: 0; }
+  .hb-l { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; color: var(--fg-muted); }
+  .hb-l b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .hb-bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .hb-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .6s cubic-bezier(.2,.85,.25,1); }
+  .hb.terr .hb-bar i { background: var(--azul); }
   .grid-ag { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
   .days { display: flex; flex-direction: column; gap: 14px; }
   .day .d-h { display: flex; align-items: baseline; gap: 9px; margin-bottom: 8px; }
@@ -278,7 +293,7 @@
   .foot-note { color: var(--fg-subtle); font-size: 11.5px; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 16px; }
   .foot-note b { color: var(--fg-muted); }
 
-  @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid-2, .grid-ag { grid-template-columns: 1fr; } }
+  @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid-2, .grid-ag, .grid-3 { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .side { display: none; } .podium { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .pop { grid-template-columns: 1fr; } .pop .presets { border-right: 0; border-bottom: 1px solid var(--border-soft); padding-right: 0; padding-bottom: 10px; } }
   @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi .k-val { font-size: 25px; } }
@@ -495,6 +510,15 @@
         </div>
       </section>
 
+      <section class="anim d5">
+        <div class="sec-h"><span class="tag">P3 · P4</span><h2>Funil, frentes e território</h2><span class="hint">realizadas no período</span></div>
+        <div class="grid-3">
+          <div class="card"><div class="c-h"><h3>Funil por objetivo</h3></div><div id="funnel"></div></div>
+          <div class="card"><div class="c-h"><h3>Por frente</h3></div><div id="frentes"></div></div>
+          <div class="card"><div class="c-h"><h3>Top territórios</h3></div><div id="territorio"></div></div>
+        </div>
+      </section>
+
       <section class="anim d6">
         <div class="sec-h"><span class="tag">P5</span><h2>Próximas agendas</h2><span class="hint">agendadas com data ≥ hoje · reunião conjunta aparece uma vez</span></div>
         <div class="grid-ag">
@@ -614,12 +638,17 @@
 
   var rng = mulberry32(20261130);
   function buildPeople(owner, hi){ var ppl=[owner]; function addOne(){ for(var t=0;t<8;t++){ var o=C[Math.floor(rng()*C.length)].n; if(ppl.indexOf(o)<0){ ppl.push(o); return; } } } var p1=hi?0.5:0.2, p2=hi?0.55:0.38, p3=hi?0.5:0.45; if(rng()<p1){ addOne(); if(rng()<p2){ addOne(); if(rng()<p3){ addOne(); if(hi&&rng()<0.3){ addOne(); } } } } return ppl; }
+  var OBJS=[['Apresentação',38],['Proposta',22],['Contrato',10],['Monetização',6],['Dúvidas',9],['Parceria',8],['Agendamento',7]];
+  var FRENTES=[['Recuperação de Créditos',34],['Reforma Tributária',26],['Transação Tributária',16],['Soluções Jurídicas',10],['Fomento e Inovação',8],['Estruturação e Governança',6]];
+  var UFS=[['SP',24],['RS',20],['PR',12],['MG',10],['SC',9],['RJ',8],['GO',6],['BA',5],['PE',3],['CE',3]];
+  var UFCITY={SP:['São Paulo','Campinas','Ribeirão Preto'],RS:['Porto Alegre','Caxias do Sul','Canela'],PR:['Curitiba','Londrina'],MG:['Belo Horizonte','Uberlândia'],SC:['Joinville','Florianópolis'],RJ:['Rio de Janeiro'],GO:['Goiânia'],BA:['Salvador'],PE:['Recife'],CE:['Fortaleza']};
+  function wpick(arr){ var tot=0,i; for(i=0;i<arr.length;i++) tot+=arr[i][1]; var r=rng()*tot, acc=0; for(i=0;i<arr.length;i++){ acc+=arr[i][1]; if(r<=acc) return arr[i][0]; } return arr[0][0]; }
   var MONTHS = [ {mo:8,scale:.7,weeks:[[1,7],[8,14],[15,21],[22,28]]}, {mo:9,scale:.85,weeks:[[1,7],[8,14],[15,21],[22,28]]}, {mo:10,scale:1,weeks:[[3,9],[10,16],[17,23],[24,30]]} ];
   var WW = [48,52,61,60], WSUM = 221;
   var rows = [];
   MONTHS.forEach(function(m){ C.forEach(function(c){
     var real=Math.round(c.r*m.scale), rem=Math.round(real*.085), fal=Math.round(real*.05);
-    function spread(n,st){ for(var k=0;k<n;k++){ var pick=rng()*WSUM, acc=0, wi=0; for(var j=0;j<4;j++){ acc+=WW[j]; if(pick<=acc){ wi=j; break; } } var wk=m.weeks[wi], day=wk[0]+Math.floor(rng()*(wk[1]-wk[0]+1)); rows.push({ c:c.n, people:buildPeople(c.n), date:new Date(2026,m.mo,day), st:st, fmt: rng()<c.pres?'PRES':'ONL' }); } }
+    function spread(n,st){ for(var k=0;k<n;k++){ var pick=rng()*WSUM, acc=0, wi=0; for(var j=0;j<4;j++){ acc+=WW[j]; if(pick<=acc){ wi=j; break; } } var wk=m.weeks[wi], day=wk[0]+Math.floor(rng()*(wk[1]-wk[0]+1)); rows.push({ c:c.n, people:buildPeople(c.n), date:new Date(2026,m.mo,day), st:st, fmt: rng()<c.pres?'PRES':'ONL', obj:wpick(OBJS), fr:wpick(FRENTES), uf:wpick(UFS) }); } }
     spread(real,'REAL'); spread(rem,'REM'); spread(fal,'FAL');
   }); });
 
@@ -834,6 +863,23 @@
     document.querySelectorAll('#rank tr').forEach(function(tr){ tr.addEventListener('click', function(){ var v=tr.getAttribute('data-c'); if(consSelSet.has(v)) consSelSet.delete(v); else consSelSet.add(v); setConsFromSet(); render(); }); });
     document.querySelectorAll('#rankHead th.sortable').forEach(function(th){ var col=th.getAttribute('data-sort'); th.classList.toggle('act', col===sort.col); var ar=th.querySelector('.ar'); if(ar) ar.textContent = col===sort.col ? (sort.dir<0?'▾':'▴') : ''; });
 
+    // P3 Funil por objetivo
+    var FUN=['Apresentação','Proposta','Contrato','Monetização'];
+    var fcnt=FUN.map(function(o){ return real.filter(function(r){ return r.obj===o; }).length; });
+    var fmx=Math.max(1,fcnt[0]);
+    document.getElementById('funnel').innerHTML = FUN.map(function(o,i){ var cc=fcnt[i], w=Math.round(cc/fmx*100), conv=(i>0&&fcnt[i-1])?Math.round(cc/fcnt[i-1]*100):null; return '<div class="fn-row"><div class="fn-top"><span>'+o+'</span><b>'+cc+'</b></div><div class="fn-bar"><i data-w="'+w+'"></i></div>'+(conv!=null?'<div class="fn-conv">'+conv+'% do estágio anterior</div>':'')+'</div>'; }).join('');
+    // P4 Frentes
+    var frm={}; real.forEach(function(r){ frm[r.fr]=(frm[r.fr]||0)+1; });
+    var frA=Object.keys(frm).map(function(k){ return [k,frm[k]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,6);
+    var frMx=Math.max(1, frA.length?frA[0][1]:1);
+    document.getElementById('frentes').innerHTML = frA.length ? frA.map(function(r){ return '<div class="hb"><div class="hb-l"><span>'+r[0]+'</span><b>'+r[1]+'</b></div><div class="hb-bar"><i data-w="'+Math.round(r[1]/frMx*100)+'"></i></div></div>'; }).join('') : '<div class="empty">Sem dados.</div>';
+    // P4 Território
+    var ufm={}; real.forEach(function(r){ ufm[r.uf]=(ufm[r.uf]||0)+1; });
+    var ufA=Object.keys(ufm).map(function(k){ return [k,ufm[k]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,8);
+    var ufMx=Math.max(1, ufA.length?ufA[0][1]:1);
+    document.getElementById('territorio').innerHTML = ufA.length ? ufA.map(function(r){ return '<div class="hb terr"><div class="hb-l"><span>'+r[0]+'</span><b>'+r[1]+'</b></div><div class="hb-bar"><i data-w="'+Math.round(r[1]/ufMx*100)+'"></i></div></div>'; }).join('') : '<div class="empty">Sem dados.</div>';
+    growW('#funnel .fn-bar i'); growW('#frentes .hb-bar i'); growW('#territorio .hb-bar i');
+
     var fmtLab={ on:['Online','on'], pr:['Presencial','pr'], fu:['Follow-up','fu'] };
     var byDay=DAYS.slice(0,4).map(function(d,di){ return { d:d, items:fut.filter(function(a){ return a.day===di; }) }; });
     var hasAny=byDay.some(function(g){ return g.items.length; });
@@ -865,7 +911,7 @@
     function cnpj(){ var s=''; for(var i=0;i<8;i++) s+=Math.floor(sr()*10); var d2=''; for(var j=0;j<2;j++) d2+=Math.floor(sr()*10); return s.slice(0,2)+'.'+s.slice(2,5)+'.'+s.slice(5,8)+'/0001-'+d2; }
     SHEET = [];
     rows.forEach(function(r){
-      SHEET.push({ linha:++li, consultor:r.people.join(' / '), people:r.people, date:r.date, hora:TIMES[Math.floor(sr()*TIMES.length)], empresa:COS[Math.floor(sr()*COS.length)], cnpj: sr()<0.32?null:cnpj(), cid: sr()<0.14?null:CID[Math.floor(sr()*CID.length)], obj:OBJ[Math.floor(sr()*OBJ.length)], fr: sr()<0.08?null:FR[Math.floor(sr()*FR.length)], fmt: r.fmt==='PRES'?'Presencial':'Online', stk:r.st, stl:STL[r.st][0], stc:STL[r.st][1] });
+      SHEET.push({ linha:++li, consultor:r.people.join(' / '), people:r.people, date:r.date, hora:TIMES[Math.floor(sr()*TIMES.length)], empresa:COS[Math.floor(sr()*COS.length)], cnpj: sr()<0.32?null:cnpj(), cid: sr()<0.14?null:[UFCITY[r.uf][Math.floor(sr()*UFCITY[r.uf].length)], r.uf], obj:r.obj, fr: sr()<0.08?null:r.fr, fmt: r.fmt==='PRES'?'Presencial':'Online', stk:r.st, stl:STL[r.st][0], stc:STL[r.st][1] });
     });
     FUT.forEach(function(a){
       SHEET.push({ linha:++li, consultor:a.people.join(' / '), people:a.people, date:new Date(2026,11,1+a.day), hora:a.time, empresa:a.co, cnpj: sr()<0.3?null:cnpj(), cid:CID[Math.floor(sr()*CID.length)], obj:'Agendamento', fr:FR[Math.floor(sr()*FR.length)], fmt: a.fmt==='on'?'Online':(a.fmt==='pr'?'Presencial':'Follow-up'), stk:'AG', stl:'Agendada', stc:'st-ag' });
