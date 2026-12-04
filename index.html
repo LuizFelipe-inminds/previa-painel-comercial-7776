@@ -671,20 +671,20 @@
 
   // consultores (sig = sigla em círculo, conforme regra "siglas em círculos")
   var C = [
-    { n:'Cristhian', sig:'CRI', r:52, pres:.28, ag:10, prop:16, ctr:4, venc:20, fat:40 },
-    { n:'Márcio',    sig:'MAR', r:27, pres:.15, ag:6,  prop:9,  ctr:2, venc:14, fat:85 },
-    { n:'Daniel',    sig:'DNL', r:23, pres:.22, ag:4,  prop:7,  ctr:2, venc:12, fat:110 },
-    { n:'Victor H.', sig:'VHS', r:20, pres:.30, ag:4,  prop:6,  ctr:2, venc:11, fat:60 },
-    { n:'Daniela',   sig:'DNA', r:18, pres:.11, ag:3,  prop:5,  ctr:1, venc:10, fat:35 },
-    { n:'Caren',     sig:'CAR', r:16, pres:.25, ag:3,  prop:5,  ctr:1, venc:9,  fat:48 },
-    { n:'Pedro',     sig:'PDR', r:14, pres:.14, ag:2,  prop:4,  ctr:1, venc:8,  fat:30 },
-    { n:'Veronica',  sig:'VER', r:12, pres:.08, ag:2,  prop:3,  ctr:1, venc:12, fat:22 },
-    { n:'Juliana',   sig:'JUL', r:10, pres:.40, ag:2,  prop:3,  ctr:1, venc:9,  fat:28 },
-    { n:'Bruna',     sig:'BRU', r:9,  pres:.22, ag:2,  prop:2,  ctr:0, venc:8,  fat:12 },
-    { n:'Roberto',   sig:'ROB', r:8,  pres:.12, ag:2,  prop:2,  ctr:0, venc:10, fat:10 },
-    { n:'Cintia',    sig:'CIN', r:6,  pres:.17, ag:1,  prop:1,  ctr:0, venc:11, fat:8 },
-    { n:'Priscilla', sig:'PRI', r:4,  pres:.0,  ag:1,  prop:1,  ctr:0, venc:9,  fat:6 },
-    { n:'Silas',     sig:'SIL', r:2,  pres:.50, ag:1,  prop:0,  ctr:0, venc:9,  fat:4 },
+    { n:'Cristhian', sig:'CRI', r:52, pres:.28, ag:12, prop:16, ctr:4, venc:20, fat:40 },
+    { n:'Márcio',    sig:'MAR', r:27, pres:.15, ag:11, prop:9,  ctr:2, venc:14, fat:85 },
+    { n:'Daniel',    sig:'DNL', r:23, pres:.22, ag:10, prop:7,  ctr:2, venc:12, fat:110 },
+    { n:'Victor H.', sig:'VHS', r:20, pres:.30, ag:8,  prop:6,  ctr:2, venc:11, fat:60 },
+    { n:'Daniela',   sig:'DNA', r:18, pres:.11, ag:6,  prop:5,  ctr:1, venc:10, fat:35 },
+    { n:'Caren',     sig:'CAR', r:16, pres:.25, ag:6,  prop:5,  ctr:1, venc:9,  fat:48 },
+    { n:'Pedro',     sig:'PDR', r:14, pres:.14, ag:5,  prop:4,  ctr:1, venc:8,  fat:30 },
+    { n:'Veronica',  sig:'VER', r:12, pres:.08, ag:4,  prop:3,  ctr:1, venc:12, fat:22 },
+    { n:'Juliana',   sig:'JUL', r:10, pres:.40, ag:4,  prop:3,  ctr:1, venc:9,  fat:28 },
+    { n:'Bruna',     sig:'BRU', r:9,  pres:.22, ag:3,  prop:2,  ctr:0, venc:8,  fat:12 },
+    { n:'Roberto',   sig:'ROB', r:8,  pres:.12, ag:3,  prop:2,  ctr:0, venc:10, fat:10 },
+    { n:'Cintia',    sig:'CIN', r:6,  pres:.17, ag:2,  prop:1,  ctr:0, venc:11, fat:8 },
+    { n:'Priscilla', sig:'PRI', r:4,  pres:.0,  ag:2,  prop:1,  ctr:0, venc:9,  fat:6 },
+    { n:'Silas',     sig:'SIL', r:2,  pres:.50, ag:0,  prop:0,  ctr:0, venc:9,  fat:4 },
   ];
   var CI = {}; C.forEach(function(c,i){ CI[c.n]=i; });
   var NOV_REAL_TOTAL = C.reduce(function(s,c){ return s+c.r; },0);
@@ -719,15 +719,20 @@
   var WDAYS = [['Segunda','07/12'],['Terça','08/12'],['Quarta','09/12'],['Quinta','10/12'],['Sexta','11/12']];
   var AGWEEK = [];
   (function(){
-    var sr = mulberry32(777), per=[18,11,8,7,6], ci=0;
+    var sr = mulberry32(777), per=[20,18,15,13,10], ci=0;
+    // donos sorteados conforme a agenda futura de cada consultor (campo ag):
+    // garante que a cobertura bata com o detalhe e que 3 consultores batam a meta de 10
+    var pool=[]; C.forEach(function(c){ for(var q=0;q<c.ag;q++) pool.push(c.n); });
+    for (var s=pool.length-1; s>0; s--){ var r2=Math.floor(sr()*(s+1)), tmp=pool[s]; pool[s]=pool[r2]; pool[r2]=tmp; }
+    var pi=0;
     for (var dy=0; dy<5; dy++){
       var used={};
       for (var k=0;k<per[dy];k++){
-        var owner=C[Math.floor(sr()*C.length)].n, ppl=[owner];
-        if (sr()<0.26){ for(var t=0;t<6;t++){ var o=C[Math.floor(sr()*C.length)].n; if(ppl.indexOf(o)<0){ ppl.push(o); break; } } }
+        var owner=pool[pi++], ppl=[owner];
+        if (sr()<0.18){ for(var t=0;t<6;t++){ var o=C[Math.floor(sr()*C.length)].n; if(ppl.indexOf(o)<0){ ppl.push(o); break; } } }
         var slot; do { slot=SLOTS[Math.floor(sr()*SLOTS.length)]; } while(used[owner+slot]); used[owner+slot]=1;
         var tipo = sr()<0.55?'P':'C';
-        var fmt = sr()<0.52?'PRES':'ONL';
+        var fmt = sr()<C[CI[owner]].pres?'PRES':'ONL';
         var uf = wpick(UFS), cidade=UFCITY[uf][Math.floor(sr()*UFCITY[uf].length)];
         AGWEEK.push({ day:dy, time:slot, co:COS[ci++%COS.length], people:ppl, tipo:tipo, fmt:fmt,
           cnpj:cnpjGen(sr), cidade:cidade+'/'+uf, obj: sr()<.5?'Apresentação':(sr()<.6?'Proposta':'Follow-up'),
@@ -934,7 +939,7 @@
   function renderAlerts(F, cur){
     // alguns alertas derivados, outros ilustrativos (34 e 152 vêm da prévia)
     var semPres = C.filter(function(c){ return rows.filter(function(r){ return r.c===c.n && r.st==='REAL' && r.fmt==='PRES' && r.date>=addDays(HOJE,-6); }).length===0; }).map(function(c){return c.n;});
-    var futByCons = {}; AGWEEK.forEach(function(a){ a.people.forEach(function(p){ futByCons[p]=(futByCons[p]||0)+1; }); });
+    var futByCons = {}; AGWEEK.forEach(function(a){ var p=a.people[0]; futByCons[p]=(futByCons[p]||0)+1; });
     var semAgenda = C.filter(function(c){ return !futByCons[c.n]; }).map(function(c){return c.n;});
     var wkStart=addDays(HOJE,-6), realWk={}; rows.forEach(function(r){ if(r.st==='REAL' && r.date>=wkStart){ r.people.forEach(function(p){ realWk[p]=(realWk[p]||0)+1; }); } });
     var abaixoMeta = C.filter(function(c){ return (realWk[c.n]||0) < 3; }).map(function(c){return c.n;});
@@ -958,7 +963,7 @@
   function renderCobertura(){
     var F = getFilter();
     var futByCons = {}, presByCons = {}, onByCons = {};
-    AGWEEK.forEach(function(a){ if(!matchFmt(a.fmt,F.formato)) return; a.people.forEach(function(p){ futByCons[p]=(futByCons[p]||0)+1; if(a.fmt==='PRES') presByCons[p]=(presByCons[p]||0)+1; else onByCons[p]=(onByCons[p]||0)+1; }); });
+    AGWEEK.forEach(function(a){ if(!matchFmt(a.fmt,F.formato)) return; var p=a.people[0]; futByCons[p]=(futByCons[p]||0)+1; if(a.fmt==='PRES') presByCons[p]=(presByCons[p]||0)+1; else onByCons[p]=(onByCons[p]||0)+1; });
     var list = C.filter(function(c){ return !F.cons.length || F.cons.indexOf(c.n)>=0; });
     var total=0, totPres=0, totOn=0;
     list.forEach(function(c){ total+=futByCons[c.n]||0; totPres+=presByCons[c.n]||0; totOn+=onByCons[c.n]||0; });
