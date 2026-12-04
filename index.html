@@ -886,7 +886,7 @@
       else if (k.fmt==='money'){ valHtml='<span class="tnum" style="font-size:24px">'+money(v)+'</span>'; cmpHtml='anterior <span class="prev">'+money(pv)+'</span>'; }
       else { valHtml='<span class="tnum">'+v.toLocaleString('pt-BR')+'</span>'; cmpHtml='anterior <span class="prev">'+pv.toLocaleString('pt-BR')+'</span>'; }
       var meta='';
-      if (k.meta){ var metaN=k.meta*durWeeks, prog=Math.min(100,Math.round(v/metaN*100)); meta='<div class="k-meta"><div class="mt-l"><span>Meta: '+(k.metaMoney?money(metaN):Math.round(metaN))+'</span><span>'+prog+'%</span></div><div class="mt-bar"><i data-w="'+prog+'"></i></div></div>'; }
+      if (k.meta){ var metaN=k.meta*durWeeks, pctReal=Math.round(v/metaN*100), prog=Math.min(100,pctReal); meta='<div class="k-meta"><div class="mt-l"><span>Meta: '+(k.metaMoney?money(metaN):Math.round(metaN))+'</span><span>'+pctReal+'%</span></div><div class="mt-bar"><i data-w="'+prog+'" style="background:'+(pctReal>=100?'var(--sem-verde)':'var(--accent)')+'"></i></div></div>'; }
       var subLine = k.sub ? '<div class="k-cmp">'+k.sub+'</div>' : '';
       return '<div class="kpi">'
         + '<div class="k-top"><span class="k-lab">'+k.lab+'</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">'+k.ico+'</svg></span></div>'
