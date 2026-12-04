@@ -827,7 +827,7 @@
 
   // ---- helpers numéricos / gráficos ----
   function fmt(v,d){ return d ? v.toFixed(d).replace('.',',') : Math.round(v).toLocaleString('pt-BR'); }
-  function money(th){ return 'R$ '+Math.round(th).toLocaleString('pt-BR')+' mil'; }
+  function money(th){ if(th>=1000){ return 'R$ '+(th/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi'; } return 'R$ '+Math.round(th).toLocaleString('pt-BR')+' mil'; }
   function grow(sel){ requestAnimationFrame(function(){ document.querySelectorAll(sel).forEach(function(el){ el.style.height=el.getAttribute('data-h')+'px'; }); }); }
   function growW(sel){ requestAnimationFrame(function(){ document.querySelectorAll(sel).forEach(function(el){ el.style.width=el.getAttribute('data-w')+'%'; }); }); }
   function deltaChip(cur,prev,suffix){ if(prev==null) return ''; var d=cur-prev; if(prev===0 && cur===0) return '<span class="chip flat">—</span>'; var pct = prev? Math.round(d/prev*100) : (cur>0?100:0); var cls = d>0?'up':(d<0?'down':'flat'); var arr = d>0?'▲':(d<0?'▼':'■'); return '<span class="chip '+cls+'">'+arr+' '+Math.abs(pct)+'%</span>'; }
@@ -876,6 +876,7 @@
     var proxCur = AGWEEK.filter(function(a){ return consOk(F,a.people) && matchFmt(a.fmt,F.formato); }).length;
     var proxPrev = Math.round(proxCur*0.81);
     cur.prox = proxCur; prev.prox = proxPrev;
+    var durWeeks = Math.max(0.2, (F.e-F.s)/86400000/7);
 
     document.getElementById('kpisG1').innerHTML = KPI_DEFS.map(function(k){
       var v=cur[k.key], pv=prev[k.key];
@@ -885,7 +886,7 @@
       else if (k.fmt==='money'){ valHtml='<span class="tnum" style="font-size:24px">'+money(v)+'</span>'; cmpHtml='anterior <span class="prev">'+money(pv)+'</span>'; }
       else { valHtml='<span class="tnum">'+v.toLocaleString('pt-BR')+'</span>'; cmpHtml='anterior <span class="prev">'+pv.toLocaleString('pt-BR')+'</span>'; }
       var meta='';
-      if (k.meta){ var mv=k.key==='fat'?v:v, prog=Math.min(100,Math.round(mv/k.meta*100)); meta='<div class="k-meta"><div class="mt-l"><span>Meta: '+(k.metaMoney?money(k.meta):k.meta)+'</span><span>'+prog+'%</span></div><div class="mt-bar"><i data-w="'+prog+'"></i></div></div>'; }
+      if (k.meta){ var metaN=k.meta*durWeeks, prog=Math.min(100,Math.round(v/metaN*100)); meta='<div class="k-meta"><div class="mt-l"><span>Meta: '+(k.metaMoney?money(metaN):Math.round(metaN))+'</span><span>'+prog+'%</span></div><div class="mt-bar"><i data-w="'+prog+'"></i></div></div>'; }
       var subLine = k.sub ? '<div class="k-cmp">'+k.sub+'</div>' : '';
       return '<div class="kpi">'
         + '<div class="k-top"><span class="k-lab">'+k.lab+'</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">'+k.ico+'</svg></span></div>'
@@ -932,7 +933,8 @@
     var semPres = C.filter(function(c){ return rows.filter(function(r){ return r.c===c.n && r.st==='REAL' && r.fmt==='PRES' && r.date>=addDays(HOJE,-6); }).length===0; }).map(function(c){return c.n;});
     var futByCons = {}; AGWEEK.forEach(function(a){ a.people.forEach(function(p){ futByCons[p]=(futByCons[p]||0)+1; }); });
     var semAgenda = C.filter(function(c){ return !futByCons[c.n]; }).map(function(c){return c.n;});
-    var abaixoMeta = C.filter(function(c){ return (futByCons[c.n]||0) < 10; }).map(function(c){return c.n;});
+    var wkStart=addDays(HOJE,-6), realWk={}; rows.forEach(function(r){ if(r.st==='REAL' && r.date>=wkStart){ r.people.forEach(function(p){ realWk[p]=(realWk[p]||0)+1; }); } });
+    var abaixoMeta = C.filter(function(c){ return (realWk[c.n]||0) < 3; }).map(function(c){return c.n;});
     var A = [
       { n:semPres.length||4, t:'Sem presença na semana', scope:'Consultores', ac:'var(--sem-vermelho)', list: semPres.map(function(x){return {b:x,s:'0 reunião presencial nos últimos 7 dias'};}) },
       { n:semAgenda.length, t:'Sem agenda próxima semana', scope:'Consultores', ac:'var(--sem-vermelho)', list: semAgenda.map(function(x){return {b:x,s:'nenhuma reunião agendada'};}) },
@@ -940,7 +942,7 @@
       { n:7, t:'Reagendadas mais de 3 vezes', scope:'Reuniões', ac:'var(--sem-vermelho)', list:[{b:'7 reuniões',s:'alertar a partir do 4º reagendamento'}] },
       { n:8, t:'Propostas sem follow-up', scope:'Oportunidades', ac:'var(--ms-bege-dark)', list:[{b:'8 oportunidades',s:'proposta enviada sem próximo passo'}] },
       { n:5, t:'Projetos parados > 45 dias', scope:'Oportunidades', ac:'var(--ms-bege-dark)', list:[{b:'5 projetos',s:'sem movimentação há mais de 45 dias'}] },
-      { n:abaixoMeta.length, t:'Abaixo da meta semanal', scope:'Consultores', ac:'var(--ms-bege-dark)', list: abaixoMeta.map(function(x){return {b:x,s:(futByCons[x]||0)+' de 10 agendas na semana'};}) },
+      { n:abaixoMeta.length, t:'Abaixo da meta semanal', scope:'Consultores', ac:'var(--ms-bege-dark)', list: abaixoMeta.map(function(x){return {b:x,s:(realWk[x]||0)+' reuniões realizadas na semana (meta 3)'};}) },
       { n:152, t:'Agendas vencidas na base', scope:'Base inteira', ac:'var(--ms-green-light)', list:[{b:'152 compromissos',s:'acumulado de toda a base importada'}] },
     ];
     document.getElementById('alerts').innerHTML = A.map(function(a,i){
@@ -1020,8 +1022,9 @@
         + '<div class="big"><b class="tnum">'+c.real+'</b><span>reuniões</span></div></div>';
     }).join('');
 
+    var durWeeks = Math.max(0.2, (F.e-F.s)/86400000/7);
     var sorted = rank.slice().sort(function(a,b){ return (a[sort.col]-b[sort.col])*sort.dir; });
-    function cell(v, metaKey, isPct, isMoney){ var m=RK_META[metaKey], prog=Math.min(100,Math.round(v/m*100)); var disp = isMoney?money(v):(isPct?v+'%':v); return '<td><div class="mcell"><b>'+disp+'</b><span class="minibar"><i data-w="'+prog+'" style="background:'+(prog>=100?'var(--sem-verde)':'var(--accent)')+'"></i></span></div></td>'; }
+    function cell(v, metaKey, isPct, isMoney){ var m=(isPct?RK_META[metaKey]:RK_META[metaKey]*durWeeks), prog=Math.min(100,Math.round(v/m*100)); var disp = isMoney?money(v):(isPct?v+'%':v); return '<td><div class="mcell"><b>'+disp+'</b><span class="minibar"><i data-w="'+prog+'" style="background:'+(prog>=100?'var(--sem-verde)':'var(--accent)')+'"></i></span></div></td>'; }
     document.getElementById('rank').innerHTML = sorted.map(function(c,i){ var dim=(F.cons.length && F.cons.indexOf(c.n)<0)?' class="dim"':'';
       return '<tr data-c="'+c.n+'"'+dim+'><td><div class="cons"><span class="rk">'+(i+1)+'</span><span class="av" style="background:'+avc(CI[c.n])+'">'+C[CI[c.n]].sig+'</span><span class="nm">'+c.n+'</span></div></td>'
         + cell(c.real,'real') + cell(c.pres,'pres') + cell(c.presPct,'presPct',true) + cell(c.prop,'prop') + cell(c.ctr,'ctr') + cell(c.fat,'fat',false,true) + '</tr>'; }).join('');
